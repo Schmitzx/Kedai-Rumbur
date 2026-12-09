@@ -1,0 +1,21 @@
+# The deployable site is the Vue 3 + Vite frontend in `frontend/`.
+# Building from that folder lets Netlify install its dependencies from
+# frontend/package-lock.json (the repo root has no dependencies of its own).
+[build]
+  base = "frontend"
+  # Install from the lockfile first so `vite` is available even when the
+  # build runs without Netlify's automatic dependency install step.
+  command = "npm ci && npm run build"
+  # Relative to `base`, i.e. frontend/dist
+  publish = "dist"
+
+[build.environment]
+  # Vite 5 needs Node 18 or 20+
+  NODE_VERSION = "22"
+
+# Vue Router uses HTML5 history mode, so deep links such as /inventory
+# must fall back to index.html instead of returning a 404.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
